@@ -1,0 +1,10 @@
+# VirtualMic Server — Python dependencies
+# Pin exact versions for deterministic installs.
+
+# Core dependencies
+zeroconf>=0.132
+opuslib>=3.0
+qrcode[pil]>=7.4
+
+# Dev / test dependencies
+pytest>=7.0.0

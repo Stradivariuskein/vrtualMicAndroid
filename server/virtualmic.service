@@ -1,0 +1,30 @@
+# VirtualMic Server — systemd user service
+#
+# Auto-starts the VirtualMic daemon on user login. The daemon listens for
+# an Android phone on the local network and creates a PipeWire virtual
+# microphone source named "VirtualMic" so any application (Discord, OBS,
+# browsers, Zoom) can use the phone as a wireless microphone.
+#
+# Installed by install.sh to: ~/.config/systemd/user/virtualmic.service
+#
+# The __VENV_DIR__ and __SOURCE_DIR__ placeholders are replaced by
+# install.sh during setup with actual paths on the target machine.
+
+[Unit]
+Description=VirtualMic Server — Android-to-Linux virtual microphone
+After=pipewire.service sound.target
+
+[Service]
+Type=simple
+ExecStart=__VENV_DIR__/bin/python -m server.main start --foreground
+WorkingDirectory=__SOURCE_DIR__
+Restart=on-failure
+RestartSec=5
+
+# Let the daemon manage its own stdio (redirected to /tmp/virtualmicd.log).
+# systemd should not interfere with the double-fork daemonization.
+StandardOutput=null
+StandardError=null
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  VirtualMic Android Client — Manifest.
+
+  Required permissions:
+    RECORD_AUDIO                  — Microphone capture (REQ-AND-02)
+    INTERNET                      — UDP audio streaming (REQ-AND-04)
+    FOREGROUND_SERVICE            — Persistent audio capture service (REQ-AND-02)
+    FOREGROUND_SERVICE_MICROPHONE — Required on Android 14+ for microphone foreground service
+    POST_NOTIFICATIONS            — Required on Android 13+ to show foreground notification
+    ACCESS_NETWORK_STATE          — mDNS discovery (REQ-AND-01)
+    ACCESS_WIFI_STATE             — Required by NsdManager on some devices (REQ-AND-01)
+    CHANGE_WIFI_MULTICAST_STATE   — Wi-Fi multicast lock for mDNS discovery
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Network discovery and streaming -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+
+    <!-- Microphone capture -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
+    <!-- Foreground service for persistent background audio capture -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+
+    <!-- Notification permission for Android 13+ -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@drawable/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.AppCompat.DayNight.DarkActionBar"
+        android:usesCleartextTraffic="true">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:configChanges="orientation|screenSize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Foreground service for audio capture and streaming -->
+        <service
+            android:name=".AudioCaptureService"
+            android:exported="false"
+            android:foregroundServiceType="microphone" />
+
+        <!-- Service for mDNS discovery (not a foreground service, just a plain service) -->
+        <service
+            android:name=".DiscoveryService"
+            android:exported="false" />
+    </application>
+
+</manifest>

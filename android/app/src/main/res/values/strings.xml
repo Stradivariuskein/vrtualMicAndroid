@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App -->
+    <string name="app_name">VirtualMic</string>
+    <string name="app_title">VirtualMic</string>
+
+    <!-- Status -->
+    <string name="status_disconnected">Disconnected</string>
+    <string name="status_searching">Searching…</string>
+    <string name="status_connected">Connected to %1$s</string>
+    <string name="status_not_found">No VirtualMic server found</string>
+    <string name="status_error">Discovery error: %1$s</string>
+
+    <!-- Buttons -->
+    <string name="btn_connect">Connect</string>
+    <string name="btn_disconnect">Disconnect</string>
+
+    <!-- Notifications -->
+    <string name="notification_channel_name">Streaming</string>
+    <string name="notification_channel_description">Shown while transmitting audio to VirtualMic</string>
+    <string name="notification_streaming">Transmitting to VirtualMic</string>
+    <string name="notification_stop_action">Stop</string>
+
+    <!-- Permissions -->
+    <string name="permission_mic_rationale">Microphone permission is required to stream audio to VirtualMic.</string>
+    <string name="permission_mic_denied">Microphone permission denied. Cannot stream audio.</string>
+
+    <!-- Audio level -->
+    <string name="audio_level_description">Audio input level indicator</string>
+</resources>
